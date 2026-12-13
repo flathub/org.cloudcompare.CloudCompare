@@ -391,8 +391,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/CloudCompare/CloudCompare.git
-        # tag: v2.14.beta4 # Nov. 2026
-        commit: d7ba11c6d6fb2ed9a94677bc92384c23d4d0f968
+        tag: v2.14.0
+        commit: 4b9cb56394d1e9c9e70d14689dae1bf65f2c653d
       - type: patch
         path: patches/cc-treeiso.patch
       - type: git
@@ -414,8 +414,6 @@ modules:
       - -DOPTION_USE_SHAPE_LIB=ON
       - -DOPTION_SUPPORT_3DMOUSE_WITH_HIDAPI=ON
       - -DEIGEN_ROOT_DIR=/app/include/eigen3
-      - -DPLUGIN_STANDARD_3DFIN=ON
-      - -DPLUGIN_STANDARD_3DMASC=ON
       - -DPLUGIN_GL_QEDL=ON
       - -DPLUGIN_GL_QSSAO=ON
       - -DPLUGIN_IO_QADDITIONAL=ON
@@ -425,6 +423,8 @@ modules:
       - -DPLUGIN_IO_QPHOTOSCAN=ON
       - -DPLUGIN_IO_QLAS=ON
       - -DPLUGIN_IO_QDRACO=ON
+      - -DPLUGIN_STANDARD_3DFIN=ON
+      - -DPLUGIN_STANDARD_3DMASC=ON
       - -DPLUGIN_STANDARD_QANIMATION=ON
       - -DQANIMATION_WITH_FFMPEG_SUPPORT=ON
       - -DPLUGIN_STANDARD_QBROOM=ON
@@ -446,6 +446,8 @@ modules:
       - -DPLUGIN_STANDARD_QTREEISO=ON
       - -DPLUGIN_PYTHON=ON
       - -DPLUGIN_PYTHON_USE_EMBEDDED_MODULES=ON
+      - -DINSTALL_QFWF_PLUGIN=ON
+      - -DPLUGIN_G3POINT=ON
 
     post-install:
       - install -d /app/share/icons/hicolor/256x256/apps
