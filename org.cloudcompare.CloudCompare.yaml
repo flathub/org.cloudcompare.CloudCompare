@@ -96,7 +96,7 @@ modules:
           type: anitya
           project-id: 6845
           stable-only: true
-          url-template: 
+          url-template:
             https://archives.boost.io/release/$version/source/boost_${major}_${minor}_${patch}.tar.bz2
     buildsystem: simple
     build-commands:
@@ -112,7 +112,7 @@ modules:
           type: anitya
           project-id: 273
           stable-only: true
-          url-template: 
+          url-template:
             https://github.com/CGAL/cgal/releases/download/v$version/CGAL-$version-library.tar.xz
     buildsystem: cmake-ninja
     builddir: true
@@ -160,14 +160,14 @@ modules:
   - name: GeoTIFF
     sources:
       - type: archive
-        url: 
+        url:
           https://github.com/OSGeo/libgeotiff/releases/download/1.7.4/libgeotiff-1.7.4.tar.gz
         sha256: c598d04fdf2ba25c4352844dafa81dde3f7fd968daa7ad131228cd91e9d3dc47
         x-checker-data:
           type: anitya
           project-id: 21361
           stable-only: true
-          url-template: 
+          url-template:
             https://github.com/OSGeo/libgeotiff/releases/download/$version/libgeotiff-$version.tar.gz
     builddir: true
     buildsystem: cmake-ninja
@@ -254,14 +254,14 @@ modules:
   - name: PCL
     sources:
       - type: archive
-        url: 
+        url:
           https://github.com/PointCloudLibrary/pcl/releases/download/pcl-1.15.1/source.tar.gz
         sha256: f187b2646422ae6fb6daf7eec2d62c538ae7fe626397ed649c0e9b5a5b862b5a
         x-checker-data:
           type: anitya
           project-id: 141386
           stable-only: true
-          url-template: 
+          url-template:
             https://github.com/PointCloudLibrary/pcl/releases/download/pcl-$version/source.tar.gz
     buildsystem: cmake-ninja
     builddir: true
@@ -314,12 +314,28 @@ modules:
           type: anitya
           project-id: 241499
           stable-only: true
-          url-template: 
+          url-template:
             https://github.com/LASzip/LASzip/archive/refs/tags/$version.tar.gz
     buildsystem: cmake-ninja
     builddir: true
     config-opts:
       - -DCMAKE_BUILD_TYPE=Release
+
+  - name: Draco
+    sources:
+      - type: archive
+        url: https://github.com/google/draco/archive/1.5.9.tar.gz
+        sha256: 5b84e0e212ccc7b03ace681760a65a66fe2481a5f54df65154cfc8f0cbb87148
+        x-checker-data:
+          type: anitya
+          project-id: 322269
+          stable-only: true
+          url-template: https://github.com/google/draco/archive/$version.tar.gz
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_POSITION_INDEPENDENT_CODE=ON
 
   - name: OpenCV
     sources:
@@ -375,8 +391,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/CloudCompare/CloudCompare.git
-        tag: v2.14.beta4 # Nov. 2026
-        commit: 626fc86f777a77c827b95e7e650777c6f0257ae6
+        # tag: v2.14.beta4 # Nov. 2026
+        commit: d7ba11c6d6fb2ed9a94677bc92384c23d4d0f968
       - type: patch
         path: patches/cc-treeiso.patch
       - type: git
@@ -406,9 +422,9 @@ modules:
       - -DPLUGIN_IO_QCORE=ON
       - -DPLUGIN_IO_QCSV_MATRIX=ON
       - -DPLUGIN_IO_QE57=ON
-      - -DBUILD_SHARED_LIBS=OFF
       - -DPLUGIN_IO_QPHOTOSCAN=ON
       - -DPLUGIN_IO_QLAS=ON
+      - -DPLUGIN_IO_QDRACO=ON
       - -DPLUGIN_STANDARD_QANIMATION=ON
       - -DQANIMATION_WITH_FFMPEG_SUPPORT=ON
       - -DPLUGIN_STANDARD_QBROOM=ON
