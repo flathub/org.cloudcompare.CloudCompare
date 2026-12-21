@@ -123,8 +123,8 @@ modules:
   - name: PROJ
     sources:
       - type: archive
-        url: https://github.com/OSGeo/PROJ/releases/download/9.9.0/proj-9.9.0.tar.gz
-        sha256: 791a0610547eeabb17006cfd49cdbd2034f3240f47ed5e88a1031811f4e2bcf3
+        url: https://github.com/OSGeo/PROJ/releases/download/9.9.1/proj-9.9.1.tar.gz
+        sha256: 26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6
         x-checker-data:
           type: anitya
           project-id: 9463
@@ -180,8 +180,8 @@ modules:
   - name: GDAL
     sources:
       - type: archive
-        url: https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.gz
-        sha256: 5e0c388d83da2d686cc00a40272882432cdb54edff43d4af173e532844a0a0ea
+        url: https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.gz
+        sha256: 5322358853bffd5d62f1123cfffb54197cfef71fb750fc5b5d549ad795f005ca
         x-checker-data:
           type: anitya
           project-id: 881
